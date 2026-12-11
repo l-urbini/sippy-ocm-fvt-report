@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Sippy ocm-fvt gist report daily at 15:00 UTC
+
+[Timer]
+OnCalendar=*-*-* 15:00:00 UTC
+Persistent=true
+Unit=sippy-ocm-fvt-report.service
+
+[Install]
+WantedBy=timers.target

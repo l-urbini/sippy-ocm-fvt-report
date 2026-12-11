@@ -4,5 +4,6 @@ __pycache__/
 .venv/
 venv/
 latest-report.md
+latest-report-*.md
 *.log
 .DS_Store

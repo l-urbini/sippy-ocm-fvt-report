@@ -1,0 +1,13 @@
+[Unit]
+Description=Daily Sippy ocm-fvt report (markdown + GitHub gist)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# %h expands to the invoking user's home directory.
+WorkingDirectory=%h/Documents/sippy-ocm-fvt-report
+# Gist via gh; Slack off by default. No webhook required.
+ExecStart=/usr/bin/python3 %h/Documents/sippy-ocm-fvt-report/report.py
+StandardOutput=append:/tmp/sippy-ocm-fvt-report.log
+StandardError=append:/tmp/sippy-ocm-fvt-report.log
